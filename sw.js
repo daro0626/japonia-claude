@@ -1,8 +1,28 @@
 // Service worker: powloka offline + cache audio na zadanie. Wersja zmienia sie przy kazdym wydaniu.
-const VERSION = 'mmj-d621accf0c';
-const SHELL = ["./assets/index-CoVGlMfs.js", "./assets/index-CtZqJM13.css", "./assets/klee-one-sub-BAMtRd1v.woff2", './', './index.html', './manifest.webmanifest', './strokes.json', './audio-manifest.json', './icon.svg', './icon-180.png', './icon-512.png'];
-self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION && k !== 'mmj-audio' && k !== 'mmj-asr').map(k => caches.delete(k)))).then(pruneAudio).then(() => self.clients.claim())); });
+const VERSION = 'mmj-dde3fc44ee';
+const SHELL = ["./assets/index-CCUuoZyj.css", "./assets/index-bRTd4B5I.js", "./assets/klee-one-sub-BAMtRd1v.woff2", './', './index.html', './manifest.webmanifest', './strokes.json', './audio-manifest.json', './icon.svg', './icon-180.png', './icon-512.png'];
+const scope = self.registration.scope;
+const indexUrl = new URL('./index.html', scope).href;
+const precached = new Set(SHELL.map(path => new URL(path, scope).href));
+
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(VERSION);
+    await cache.addAll([...precached].map(url => new Request(url, { cache: 'reload' })));
+    const index = await (await cache.match(indexUrl)).text();
+    const scripts = SHELL.filter(path => /^\.\/assets\/index-.*\.js$/.test(path));
+    if (scripts.some(path => !index.includes(path))) throw new Error('Niespójna wersja plików aplikacji');
+    await self.skipWaiting();
+  })());
+});
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const old = (await caches.keys()).filter(key => /^mmj-(?:[a-f0-9]{10}|v1)$/.test(key) && key !== VERSION);
+    await Promise.all(old.map(key => caches.delete(key)));
+    await pruneAudio();
+    await self.clients.claim();
+  })());
+});
 // usuwa z pamieci nagrania, ktorych nie ma juz w manifescie (np. po zmianie glosow) — postep nauki jest w IndexedDB, nie tu
 async function pruneAudio() {
   try {
@@ -13,6 +33,10 @@ async function pruneAudio() {
   } catch { /* offline — sprobuje przy nastepnej aktualizacji */ }
 }
 self.addEventListener('message', e => {
+  if (e.data?.type === 'version') {
+    e.ports[0]?.postMessage(VERSION);
+    return;
+  }
   if (e.data?.type === 'cache-audio') {
     e.waitUntil(caches.open('mmj-audio').then(async c => { let n = 0; for (const u of e.data.urls) { if (!(await c.match(u))) { try { await c.add(u); } catch {} } n++; if (n % 50 === 0) e.source?.postMessage({ type: 'audio-progress', n }); } e.source?.postMessage({ type: 'audio-done', n }); }));
   }
@@ -29,9 +53,26 @@ self.addEventListener('fetch', e => {
     e.respondWith(audioResponse(req));
     return;
   }
-  // powloka i zasoby: najpierw siec (swieze wydanie), awaryjnie cache
-  e.respondWith(fetch(req).then(res => { if (res.ok) { const cl = res.clone(); caches.open(VERSION).then(c => c.put(req, cl)); } return res; }).catch(() => caches.match(req).then(r => r || caches.match('./index.html'))));
+  e.respondWith(shellResponse(req));
+
 });
+
+// Nawigacja i pliki powłoki należą do tego samego, już zainstalowanego wydania.
+async function shellResponse(request) {
+  const cache = await caches.open(VERSION);
+  const key = request.mode === 'navigate' ? indexUrl : request.url;
+  if (request.mode === 'navigate' || precached.has(key)) {
+    const shell = await cache.match(key);
+    if (shell) return shell;
+  }
+  try {
+    const response = await fetch(request);
+    if (response.ok) await cache.put(request, response.clone()).catch(() => {});
+    return response;
+  } catch {
+    return await cache.match(request) ?? Response.error();
+  }
+}
 
 // Audio: pelny plik zawsze pobierany i zapisywany BEZ naglowka Range; zapytania Range
 // (Safari dla <audio>) obslugiwane z pamieci odpowiedzia 206.
