@@ -1,6 +1,6 @@
 // Service worker: powloka offline + cache audio na zadanie. Wersja zmienia sie przy kazdym wydaniu.
-const VERSION = 'mmj-04f4353c21';
-const SHELL = ["./assets/index-CCUuoZyj.css", "./assets/index-nwy0Uf79.js", "./assets/klee-one-sub-BAMtRd1v.woff2", './', './index.html', './manifest.webmanifest', './strokes.json', './audio-manifest.json', './icon.svg', './icon-180.png', './icon-512.png'];
+const VERSION = 'mmj-6d2ac91fea';
+const SHELL = ["./assets/index-BDv4KPzs.js", "./assets/index-CAIBg5Ut.css", "./assets/klee-one-sub-BAMtRd1v.woff2", './', './index.html', './manifest.webmanifest', './strokes.json', './audio-manifest.json', './icon.svg', './icon-180.png', './icon-512.png'];
 const scope = self.registration.scope;
 const indexUrl = new URL('./index.html', scope).href;
 const precached = new Set(SHELL.map(path => new URL(path, scope).href));
