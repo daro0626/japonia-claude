@@ -12,6 +12,12 @@
 - **Słownik odczytów do porównywania rozpoznanego tekstu:** pochodny od IPADIC © Nara Institute of Science and Technology (licencja: `asr/IPADIC-LICENSE.txt`), zbudowany skryptem projektu z pakietu mecab-ipadic-seed.
 
 ## Etap VI (wygląd)
-- Krój **Nunito** (The Nunito Project Authors), SIL Open Font License 1.1 — tylko podzbiory łacińskie, licencja w `src/assets/OFL-nunito.txt`.
-- Tło sceny miasteczka: tymczasowy wycinek ilustracji-wzorca dostarczonej przez właściciela projektu (`docs/design/intro-reference.webp`), bez tekstu i przycisków. Do zastąpienia warstwami z `docs/design/zasoby-do-wygenerowania.md`.
+- Krój **Nunito** (The Nunito Project Authors), SIL Open Font License 1.1 — tylko podzbiory łacińskie, licencja w `fonts/Nunito-OFL.txt`.
 - Lampion, gałęzie sakury, płatki, ikona aplikacji: własne rysunki SVG projektu.
+
+### Akari-chō · pakiet A02
+
+Ilustracje A02 przekazane przez właściciela projektu. Panorama A3 wygenerowana w ChatGPT.
+Warstwy Fuji, mostu, wody i pierwszego planu pochodzą z zatwierdzonego wzorca wygenerowanego w ChatGPT.
+Niebo i mgła są kompozycją gradientów. Zmierzch to korekta barw tej samej sceny.
+W aplikacji zoptymalizowane wersje WebP. Oryginały i wzorce są w dokumentacji źródłowej projektu.
