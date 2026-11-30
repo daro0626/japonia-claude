@@ -10,3 +10,8 @@
 - **Jakość językowa:** treść przygotowana z pomocą AI i sprawdzona automatycznie. Nie była recenzowana przez native speakera.
 - **Rozpoznawanie mowy na telefonie (od 2.1, pobierane na życzenie, katalog `asr/`):** **Powered by Moonshine AI** — model Moonshine v2 tiny-ja (quantized), This Moonshine AI Model is licensed under the Moonshine AI Community License, Copyright © Moonshine AI Ltd. All Rights Reserved (pełny tekst: `asr/MOONSHINE-LICENSE.txt`, informacja: `asr/NOTICE.txt`); użyty bez zmian, do osobistej, niekomercyjnej nauki. Eksport ONNX/ORT: sherpa-onnx (k2-fsa, Apache-2.0). Silnik: onnxruntime-web (MIT, `asr/ort/LICENSE.txt`).
 - **Słownik odczytów do porównywania rozpoznanego tekstu:** pochodny od IPADIC © Nara Institute of Science and Technology (licencja: `asr/IPADIC-LICENSE.txt`), zbudowany skryptem projektu z pakietu mecab-ipadic-seed.
+
+## Etap VI (wygląd)
+- Krój **Nunito** (The Nunito Project Authors), SIL Open Font License 1.1 — tylko podzbiory łacińskie, licencja w `src/assets/OFL-nunito.txt`.
+- Tło sceny miasteczka: tymczasowy wycinek ilustracji-wzorca dostarczonej przez właściciela projektu (`docs/design/intro-reference.webp`), bez tekstu i przycisków. Do zastąpienia warstwami z `docs/design/zasoby-do-wygenerowania.md`.
+- Lampion, gałęzie sakury, płatki, ikona aplikacji: własne rysunki SVG projektu.
